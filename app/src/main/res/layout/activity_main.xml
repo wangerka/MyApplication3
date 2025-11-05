@@ -574,5 +574,443 @@
             android:background="#FF9500"
             android:onClick="onButtonClick" />
     </GridLayout>
->>>>>>> Remote
+
+    <!-- 高级计算器容器 -->
+    <GridLayout
+        android:id="@+id/advancedCalculatorLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:columnCount="5"
+        android:layout_marginTop="8dp"
+        android:visibility="gone">
+
+        <!-- 第一行: 2nd, deg, sin, cos, tan -->
+        <Button
+            android:id="@+id/btn2nd"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="2nd"
+            android:textSize="16sp"
+            android:textColor="@color/text_dark"
+            android:background="@drawable/btn_white_rounded"
+            android:onClick="onScientificButtonClick" />
+
+        <Button
+            android:id="@+id/btnDeg"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="deg"
+            android:textSize="16sp"
+            android:textColor="@color/text_dark"
+            android:background="@drawable/btn_white_rounded"
+            android:onClick="onScientificButtonClick" />
+
+        <Button
+            android:id="@+id/btnSin"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="sin"
+            android:textSize="16sp"
+            android:textColor="@color/text_dark"
+            android:background="@drawable/btn_white_rounded"
+            android:onClick="onScientificButtonClick" />
+
+        <Button
+            android:id="@+id/btnCos"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="cos"
+            android:textSize="16sp"
+            android:textColor="@color/text_dark"
+            android:background="@drawable/btn_white_rounded"
+            android:onClick="onScientificButtonClick" />
+
+        <Button
+            android:id="@+id/btnTan"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="tan"
+            android:textSize="16sp"
+            android:textColor="@color/text_dark"
+            android:background="@drawable/btn_white_rounded"
+            android:onClick="onScientificButtonClick" />
+
+        <!-- 第二行: x^y, lg, ln, (, ) -->
+        <Button
+            android:id="@+id/btnPow"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="x^y"
+            android:textSize="16sp"
+            android:textColor="@color/text_dark"
+            android:background="@drawable/btn_white_rounded"
+            android:onClick="onScientificButtonClick" />
+
+        <Button
+            android:id="@+id/btnLog"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="lg"
+            android:textSize="16sp"
+            android:textColor="@color/text_dark"
+            android:background="@drawable/btn_white_rounded"
+            android:onClick="onScientificButtonClick" />
+
+        <Button
+            android:id="@+id/btnLn"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="ln"
+            android:textSize="16sp"
+            android:textColor="@color/text_dark"
+            android:background="@drawable/btn_white_rounded"
+            android:onClick="onScientificButtonClick" />
+
+        <Button
+            android:id="@+id/btnLeftBracket"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="("
+            android:textSize="20sp"
+            android:textColor="@color/text_dark"
+            android:background="@drawable/btn_white_rounded"
+            android:onClick="onScientificButtonClick" />
+
+        <Button
+            android:id="@+id/btnRightBracket"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text=")"
+            android:textSize="20sp"
+            android:textColor="@color/text_dark"
+            android:background="@drawable/btn_white_rounded"
+            android:onClick="onScientificButtonClick" />
+
+        <!-- 第三行: √, AC, DEL, %, ÷ -->
+        <Button
+            android:id="@+id/btnSqrt"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="√"
+            android:textSize="20sp"
+            android:textColor="@color/text_dark"
+            android:background="@drawable/btn_white_rounded"
+            android:onClick="onScientificButtonClick" />
+
+        <Button
+            android:id="@+id/btnClearAdv"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="AC"
+            android:textSize="18sp"
+            android:textColor="@color/text_brown"
+            android:background="@drawable/btn_white_rounded"
+            android:onClick="onButtonClick" />
+
+        <Button
+            android:id="@+id/btnDeleteAdv"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="DEL"
+            android:textSize="16sp"
+            android:textColor="@color/text_brown"
+            android:background="@drawable/btn_white_rounded"
+            android:onClick="onButtonClick" />
+
+        <Button
+            android:id="@+id/btnPercentAdv"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="%"
+            android:textSize="20sp"
+            android:textColor="@color/text_brown"
+            android:background="@drawable/btn_white_rounded"
+            android:onClick="onButtonClick" />
+
+        <Button
+            android:id="@+id/btnDivideAdv"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="÷"
+            android:textSize="20sp"
+            android:textColor="@color/text_brown"
+            android:background="@drawable/btn_white_rounded"
+            android:onClick="onButtonClick" />
+
+        <!-- 第四行: x!, 7, 8, 9, × -->
+        <Button
+            android:id="@+id/btnFactorial"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="x!"
+            android:textSize="18sp"
+            android:textColor="@color/text_dark"
+            android:background="@drawable/btn_white_rounded"
+            android:onClick="onScientificButtonClick" />
+
+        <Button
+            android:id="@+id/btn7Adv"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="7"
+            android:textSize="20sp"
+            android:textColor="@color/text_dark"
+            android:background="@drawable/btn_white_rounded"
+            android:onClick="onButtonClick" />
+
+        <Button
+            android:id="@+id/btn8Adv"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="8"
+            android:textSize="20sp"
+            android:textColor="@color/text_dark"
+            android:background="@drawable/btn_white_rounded"
+            android:onClick="onButtonClick" />
+
+        <Button
+            android:id="@+id/btn9Adv"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="9"
+            android:textSize="20sp"
+            android:textColor="@color/text_dark"
+            android:background="@drawable/btn_white_rounded"
+            android:onClick="onButtonClick" />
+
+        <Button
+            android:id="@+id/btnMultiplyAdv"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="×"
+            android:textSize="20sp"
+            android:textColor="@color/text_brown"
+            android:background="@drawable/btn_white_rounded"
+            android:onClick="onButtonClick" />
+
+        <!-- 第五行: 1/x, 4, 5, 6, - -->
+        <Button
+            android:id="@+id/btnReciprocal"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="1/x"
+            android:textSize="16sp"
+            android:textColor="@color/text_dark"
+            android:background="@drawable/btn_white_rounded"
+            android:onClick="onScientificButtonClick" />
+
+        <Button
+            android:id="@+id/btn4Adv"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="4"
+            android:textSize="20sp"
+            android:textColor="@color/text_dark"
+            android:background="@drawable/btn_white_rounded"
+            android:onClick="onButtonClick" />
+
+        <Button
+            android:id="@+id/btn5Adv"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="5"
+            android:textSize="20sp"
+            android:textColor="@color/text_dark"
+            android:background="@drawable/btn_white_rounded"
+            android:onClick="onButtonClick" />
+
+        <Button
+            android:id="@+id/btn6Adv"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="6"
+            android:textSize="20sp"
+            android:textColor="@color/text_dark"
+            android:background="@drawable/btn_white_rounded"
+            android:onClick="onButtonClick" />
+
+        <Button
+            android:id="@+id/btnMinusAdv"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="-"
+            android:textSize="20sp"
+            android:textColor="@color/text_brown"
+            android:background="@drawable/btn_white_rounded"
+            android:onClick="onButtonClick" />
+
+        <!-- 第六行: π, 1, 2, 3, + -->
+        <Button
+            android:id="@+id/btnPi"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="π"
+            android:textSize="20sp"
+            android:textColor="@color/text_dark"
+            android:background="@drawable/btn_white_rounded"
+            android:onClick="onScientificButtonClick" />
+
+        <Button
+            android:id="@+id/btn1Adv"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="1"
+            android:textSize="20sp"
+            android:textColor="@color/text_dark"
+            android:background="@drawable/btn_white_rounded"
+            android:onClick="onButtonClick" />
+
+        <Button
+            android:id="@+id/btn2Adv"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="2"
+            android:textSize="20sp"
+            android:textColor="@color/text_dark"
+            android:background="@drawable/btn_white_rounded"
+            android:onClick="onButtonClick" />
+
+        <Button
+            android:id="@+id/btn3Adv"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="3"
+            android:textSize="20sp"
+            android:textColor="@color/text_dark"
+            android:background="@drawable/btn_white_rounded"
+            android:onClick="onButtonClick" />
+
+        <Button
+            android:id="@+id/btnPlusAdv"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="+"
+            android:textSize="20sp"
+            android:textColor="@color/text_brown"
+            android:background="@drawable/btn_white_rounded"
+            android:onClick="onButtonClick" />
+
+        <!-- 第七行: 切换按钮, e, 0, ., = -->
+        <Button
+            android:id="@+id/btnToggleModeAdv"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="简单"
+            android:textSize="16sp"
+            android:textColor="@color/text_brown"
+            android:background="@drawable/btn_white_rounded"
+            android:onClick="onToggleMode" />
+
+        <Button
+            android:id="@+id/btnE"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="e"
+            android:textSize="20sp"
+            android:textColor="@color/text_dark"
+            android:background="@drawable/btn_white_rounded"
+            android:onClick="onScientificButtonClick" />
+
+        <Button
+            android:id="@+id/btn0Adv"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="0"
+            android:textSize="20sp"
+            android:textColor="@color/text_dark"
+            android:background="@drawable/btn_white_rounded"
+            android:onClick="onButtonClick" />
+
+        <Button
+            android:id="@+id/btnDotAdv"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="."
+            android:textSize="20sp"
+            android:textColor="@color/text_dark"
+            android:background="@drawable/btn_white_rounded"
+            android:onClick="onButtonClick" />
+
+        <Button
+            android:id="@+id/btnEqualsAdv"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:text="="
+            android:textSize="20sp"
+            android:textColor="@color/white"
+            android:background="@drawable/btn_brown_rounded"
+            android:onClick="onButtonClick" />
+    </GridLayout>
+
 </LinearLayout>
+</ScrollView>
