@@ -1,0 +1,485 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:background="#1E1E1E"
+    android:padding="8dp"
+    tools:context=".MainActivity">
+
+    <!-- 左侧：显示区域 -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="2"
+        android:orientation="vertical"
+        android:gravity="bottom|end"
+        android:padding="16dp"
+        android:background="#2D2D2D"
+        android:layout_marginEnd="8dp">
+
+        <!-- 历史记录按钮 -->
+        <Button
+            android:id="@+id/btnHistory"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="start"
+            android:text="历史"
+            android:textSize="12sp"
+            android:textColor="#FFFFFF"
+            android:background="#505050"
+            android:padding="6dp"
+            android:onClick="onHistoryClick" />
+
+        <!-- 表达式显示 -->
+        <TextView
+            android:id="@+id/tvExpression"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="20sp"
+            android:textColor="#999999"
+            android:gravity="end"
+            android:maxLines="3"
+            android:ellipsize="end"
+            android:text="" />
+
+        <!-- 结果显示 -->
+        <TextView
+            android:id="@+id/tvResult"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="36sp"
+            android:textColor="#FFFFFF"
+            android:gravity="end"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:text="0" />
+    </LinearLayout>
+
+    <!-- 右侧：按钮区域 -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="5"
+        android:orientation="horizontal">
+
+        <!-- 左侧科学计算按钮 -->
+        <GridLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="2"
+            android:columnCount="2"
+            android:rowCount="5">
+
+            <!-- 第一行: sin, cos -->
+            <Button
+                android:id="@+id/btnSin"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_columnWeight="1"
+                android:layout_rowWeight="1"
+                android:layout_margin="2dp"
+                android:text="sin"
+                android:textSize="16sp"
+                android:textColor="#FFFFFF"
+                android:background="#505050"
+                android:onClick="onScientificButtonClick" />
+
+            <Button
+                android:id="@+id/btnCos"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_columnWeight="1"
+                android:layout_rowWeight="1"
+                android:layout_margin="2dp"
+                android:text="cos"
+                android:textSize="16sp"
+                android:textColor="#FFFFFF"
+                android:background="#505050"
+                android:onClick="onScientificButtonClick" />
+
+            <!-- 第二行: tan, ln -->
+            <Button
+                android:id="@+id/btnTan"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_columnWeight="1"
+                android:layout_rowWeight="1"
+                android:layout_margin="2dp"
+                android:text="tan"
+                android:textSize="16sp"
+                android:textColor="#FFFFFF"
+                android:background="#505050"
+                android:onClick="onScientificButtonClick" />
+
+            <Button
+                android:id="@+id/btnLn"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_columnWeight="1"
+                android:layout_rowWeight="1"
+                android:layout_margin="2dp"
+                android:text="ln"
+                android:textSize="16sp"
+                android:textColor="#FFFFFF"
+                android:background="#505050"
+                android:onClick="onScientificButtonClick" />
+
+            <!-- 第三行: log, sqrt -->
+            <Button
+                android:id="@+id/btnLog"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_columnWeight="1"
+                android:layout_rowWeight="1"
+                android:layout_margin="2dp"
+                android:text="log"
+                android:textSize="16sp"
+                android:textColor="#FFFFFF"
+                android:background="#505050"
+                android:onClick="onScientificButtonClick" />
+
+            <Button
+                android:id="@+id/btnSqrt"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_columnWeight="1"
+                android:layout_rowWeight="1"
+                android:layout_margin="2dp"
+                android:text="√"
+                android:textSize="18sp"
+                android:textColor="#FFFFFF"
+                android:background="#505050"
+                android:onClick="onScientificButtonClick" />
+
+            <!-- 第四行: π, e -->
+            <Button
+                android:id="@+id/btnPi"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_columnWeight="1"
+                android:layout_rowWeight="1"
+                android:layout_margin="2dp"
+                android:text="π"
+                android:textSize="18sp"
+                android:textColor="#FFFFFF"
+                android:background="#505050"
+                android:onClick="onScientificButtonClick" />
+
+            <Button
+                android:id="@+id/btnE"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_columnWeight="1"
+                android:layout_rowWeight="1"
+                android:layout_margin="2dp"
+                android:text="e"
+                android:textSize="16sp"
+                android:textColor="#FFFFFF"
+                android:background="#505050"
+                android:onClick="onScientificButtonClick" />
+
+            <!-- 第五行: (, ) -->
+            <Button
+                android:id="@+id/btnLeftBracket"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_columnWeight="1"
+                android:layout_rowWeight="1"
+                android:layout_margin="2dp"
+                android:text="("
+                android:textSize="18sp"
+                android:textColor="#FFFFFF"
+                android:background="#505050"
+                android:onClick="onScientificButtonClick" />
+
+            <Button
+                android:id="@+id/btnRightBracket"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_columnWeight="1"
+                android:layout_rowWeight="1"
+                android:layout_margin="2dp"
+                android:text=")"
+                android:textSize="18sp"
+                android:textColor="#FFFFFF"
+                android:background="#505050"
+                android:onClick="onScientificButtonClick" />
+        </GridLayout>
+
+        <!-- 右侧基础计算按钮 -->
+        <GridLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="3"
+            android:columnCount="4"
+            android:rowCount="5">
+
+            <!-- 第一行: C, DEL, %, ÷ -->
+            <Button
+                android:id="@+id/btnClear"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_columnWeight="1"
+                android:layout_rowWeight="1"
+                android:layout_margin="2dp"
+                android:text="C"
+                android:textSize="18sp"
+                android:textColor="#FFFFFF"
+                android:background="#FF9500"
+                android:onClick="onButtonClick" />
+
+            <Button
+                android:id="@+id/btnDelete"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_columnWeight="1"
+                android:layout_rowWeight="1"
+                android:layout_margin="2dp"
+                android:text="DEL"
+                android:textSize="14sp"
+                android:textColor="#FFFFFF"
+                android:background="#505050"
+                android:onClick="onScientificButtonClick" />
+
+            <Button
+                android:id="@+id/btnPercent"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_columnWeight="1"
+                android:layout_rowWeight="1"
+                android:layout_margin="2dp"
+                android:text="%"
+                android:textSize="18sp"
+                android:textColor="#FFFFFF"
+                android:background="#505050"
+                android:onClick="onButtonClick" />
+
+            <Button
+                android:id="@+id/btnDivide"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_columnWeight="1"
+                android:layout_rowWeight="1"
+                android:layout_margin="2dp"
+                android:text="÷"
+                android:textSize="18sp"
+                android:textColor="#FFFFFF"
+                android:background="#FF9500"
+                android:onClick="onButtonClick" />
+
+            <!-- 第二行: 7, 8, 9, × -->
+            <Button
+                android:id="@+id/btn7"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_columnWeight="1"
+                android:layout_rowWeight="1"
+                android:layout_margin="2dp"
+                android:text="7"
+                android:textSize="18sp"
+                android:textColor="#FFFFFF"
+                android:background="#3A3A3A"
+                android:onClick="onButtonClick" />
+
+            <Button
+                android:id="@+id/btn8"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_columnWeight="1"
+                android:layout_rowWeight="1"
+                android:layout_margin="2dp"
+                android:text="8"
+                android:textSize="18sp"
+                android:textColor="#FFFFFF"
+                android:background="#3A3A3A"
+                android:onClick="onButtonClick" />
+
+            <Button
+                android:id="@+id/btn9"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_columnWeight="1"
+                android:layout_rowWeight="1"
+                android:layout_margin="2dp"
+                android:text="9"
+                android:textSize="18sp"
+                android:textColor="#FFFFFF"
+                android:background="#3A3A3A"
+                android:onClick="onButtonClick" />
+
+            <Button
+                android:id="@+id/btnMultiply"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_columnWeight="1"
+                android:layout_rowWeight="1"
+                android:layout_margin="2dp"
+                android:text="×"
+                android:textSize="18sp"
+                android:textColor="#FFFFFF"
+                android:background="#FF9500"
+                android:onClick="onButtonClick" />
+
+            <!-- 第三行: 4, 5, 6, - -->
+            <Button
+                android:id="@+id/btn4"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_columnWeight="1"
+                android:layout_rowWeight="1"
+                android:layout_margin="2dp"
+                android:text="4"
+                android:textSize="18sp"
+                android:textColor="#FFFFFF"
+                android:background="#3A3A3A"
+                android:onClick="onButtonClick" />
+
+            <Button
+                android:id="@+id/btn5"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_columnWeight="1"
+                android:layout_rowWeight="1"
+                android:layout_margin="2dp"
+                android:text="5"
+                android:textSize="18sp"
+                android:textColor="#FFFFFF"
+                android:background="#3A3A3A"
+                android:onClick="onButtonClick" />
+
+            <Button
+                android:id="@+id/btn6"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_columnWeight="1"
+                android:layout_rowWeight="1"
+                android:layout_margin="2dp"
+                android:text="6"
+                android:textSize="18sp"
+                android:textColor="#FFFFFF"
+                android:background="#3A3A3A"
+                android:onClick="onButtonClick" />
+
+            <Button
+                android:id="@+id/btnMinus"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_columnWeight="1"
+                android:layout_rowWeight="1"
+                android:layout_margin="2dp"
+                android:text="-"
+                android:textSize="18sp"
+                android:textColor="#FFFFFF"
+                android:background="#FF9500"
+                android:onClick="onButtonClick" />
+
+            <!-- 第四行: 1, 2, 3, + -->
+            <Button
+                android:id="@+id/btn1"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_columnWeight="1"
+                android:layout_rowWeight="1"
+                android:layout_margin="2dp"
+                android:text="1"
+                android:textSize="18sp"
+                android:textColor="#FFFFFF"
+                android:background="#3A3A3A"
+                android:onClick="onButtonClick" />
+
+            <Button
+                android:id="@+id/btn2"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_columnWeight="1"
+                android:layout_rowWeight="1"
+                android:layout_margin="2dp"
+                android:text="2"
+                android:textSize="18sp"
+                android:textColor="#FFFFFF"
+                android:background="#3A3A3A"
+                android:onClick="onButtonClick" />
+
+            <Button
+                android:id="@+id/btn3"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_columnWeight="1"
+                android:layout_rowWeight="1"
+                android:layout_margin="2dp"
+                android:text="3"
+                android:textSize="18sp"
+                android:textColor="#FFFFFF"
+                android:background="#3A3A3A"
+                android:onClick="onButtonClick" />
+
+            <Button
+                android:id="@+id/btnPlus"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_columnWeight="1"
+                android:layout_rowWeight="1"
+                android:layout_margin="2dp"
+                android:text="+"
+                android:textSize="18sp"
+                android:textColor="#FFFFFF"
+                android:background="#FF9500"
+                android:onClick="onButtonClick" />
+
+            <!-- 第五行: +/-, 0, ., = -->
+            <Button
+                android:id="@+id/btnToggleSign"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_columnWeight="1"
+                android:layout_rowWeight="1"
+                android:layout_margin="2dp"
+                android:text="+/-"
+                android:textSize="16sp"
+                android:textColor="#FFFFFF"
+                android:background="#505050"
+                android:onClick="onButtonClick" />
+
+            <Button
+                android:id="@+id/btn0"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_columnWeight="1"
+                android:layout_rowWeight="1"
+                android:layout_margin="2dp"
+                android:text="0"
+                android:textSize="18sp"
+                android:textColor="#FFFFFF"
+                android:background="#3A3A3A"
+                android:onClick="onButtonClick" />
+
+            <Button
+                android:id="@+id/btnDot"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_columnWeight="1"
+                android:layout_rowWeight="1"
+                android:layout_margin="2dp"
+                android:text="."
+                android:textSize="18sp"
+                android:textColor="#FFFFFF"
+                android:background="#3A3A3A"
+                android:onClick="onButtonClick" />
+
+            <Button
+                android:id="@+id/btnEquals"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_columnWeight="1"
+                android:layout_rowWeight="1"
+                android:layout_margin="2dp"
+                android:text="="
+                android:textSize="18sp"
+                android:textColor="#FFFFFF"
+                android:background="#FF9500"
+                android:onClick="onButtonClick" />
+        </GridLayout>
+    </LinearLayout>
+</LinearLayout>
