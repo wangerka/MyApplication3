@@ -30,7 +30,14 @@ public class HistoryManager {
      * 添加历史记录
      */
     public void addHistory(String expression, String result) {
-        CalculationHistory history = new CalculationHistory(expression, result, System.currentTimeMillis());
+        addHistory(expression, result, "simple");
+    }
+
+    /**
+     * 添加历史记录（指定类型）
+     */
+    public void addHistory(String expression, String result, String calculatorType) {
+        CalculationHistory history = new CalculationHistory(expression, result, System.currentTimeMillis(), calculatorType);
         historyList.add(0, history); // 添加到列表开头
         
         // 限制历史记录数量
@@ -49,10 +56,31 @@ public class HistoryManager {
     }
 
     /**
+     * 根据类型获取历史记录
+     */
+    public List<CalculationHistory> getHistory(String calculatorType) {
+        List<CalculationHistory> filteredList = new ArrayList<>();
+        for (CalculationHistory history : historyList) {
+            if (calculatorType.equals(history.getCalculatorType())) {
+                filteredList.add(history);
+            }
+        }
+        return filteredList;
+    }
+
+    /**
      * 清空历史记录
      */
     public void clearHistory() {
         historyList.clear();
+        saveHistory();
+    }
+
+    /**
+     * 清空指定类型的历史记录
+     */
+    public void clearHistory(String calculatorType) {
+        historyList.removeIf(history -> calculatorType.equals(history.getCalculatorType()));
         saveHistory();
     }
 
@@ -77,6 +105,7 @@ public class HistoryManager {
                 jsonObject.put("expression", history.getExpression());
                 jsonObject.put("result", history.getResult());
                 jsonObject.put("timestamp", history.getTimestamp());
+                jsonObject.put("calculatorType", history.getCalculatorType());
                 jsonArray.put(jsonObject);
             }
             
@@ -100,7 +129,8 @@ public class HistoryManager {
                 String expression = jsonObject.getString("expression");
                 String result = jsonObject.getString("result");
                 long timestamp = jsonObject.getLong("timestamp");
-                historyList.add(new CalculationHistory(expression, result, timestamp));
+                String calculatorType = jsonObject.optString("calculatorType", "simple");
+                historyList.add(new CalculationHistory(expression, result, timestamp, calculatorType));
             }
         } catch (JSONException e) {
             e.printStackTrace();

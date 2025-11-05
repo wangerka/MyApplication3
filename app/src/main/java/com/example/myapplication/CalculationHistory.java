@@ -7,11 +7,20 @@ public class CalculationHistory {
     private String expression;
     private String result;
     private long timestamp;
+    private String calculatorType; // "simple" or "advanced"
 
     public CalculationHistory(String expression, String result, long timestamp) {
         this.expression = expression;
         this.result = result;
         this.timestamp = timestamp;
+        this.calculatorType = "simple"; // 默认为简单计算器
+    }
+
+    public CalculationHistory(String expression, String result, long timestamp, String calculatorType) {
+        this.expression = expression;
+        this.result = result;
+        this.timestamp = timestamp;
+        this.calculatorType = calculatorType;
     }
 
     public String getExpression() {
@@ -24,6 +33,14 @@ public class CalculationHistory {
 
     public long getTimestamp() {
         return timestamp;
+    }
+
+    public String getCalculatorType() {
+        return calculatorType;
+    }
+
+    public void setCalculatorType(String calculatorType) {
+        this.calculatorType = calculatorType;
     }
 
     public String getFormattedTime() {
