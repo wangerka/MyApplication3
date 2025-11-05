@@ -16,7 +16,7 @@
         android:orientation="vertical"
         android:gravity="bottom|end"
         android:padding="16dp"
-        android:background="#FFFFFF">
+        android:background="#F5F5F5">
 
         <!-- 表达式显示 -->
         <TextView
@@ -36,7 +36,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textSize="48sp"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/text_dark"
             android:gravity="end"
             android:maxLines="1"
             android:ellipsize="end"
@@ -52,7 +52,7 @@
         android:rowCount="5"
         android:layout_marginTop="8dp">
 
-        <!-- 第一行: C, DEL, ADV, ÷ -->
+        <!-- 第一行: C, DEL, %, ÷ -->
         <Button
             android:id="@+id/btnClear"
             android:layout_width="0dp"
@@ -72,19 +72,19 @@
             android:layout_columnWeight="1"
             android:layout_margin="4dp"
             android:text="DEL"
-            android:textSize="20sp"
+            android:textSize="18sp"
             android:textColor="@color/text_brown"
             android:background="@drawable/btn_white_rounded"
             android:onClick="onButtonClick" />
 
         <Button
-            android:id="@+id/btnAdvanced"
+            android:id="@+id/btnPercent"
             android:layout_width="0dp"
             android:layout_height="80dp"
             android:layout_columnWeight="1"
             android:layout_margin="4dp"
-            android:text="ADV"
-            android:textSize="20sp"
+            android:text="%"
+            android:textSize="24sp"
             android:textColor="@color/text_brown"
             android:background="@drawable/btn_white_rounded"
             android:onClick="onButtonClick" />
@@ -248,12 +248,24 @@
             android:background="@drawable/btn_white_rounded"
             android:onClick="onButtonClick" />
 
-        <!-- 第五行: 0(跨2列), ., = -->
+        <!-- 第五行: 切换, 0, ., = -->
+        <ImageButton
+            android:id="@+id/btnAdvanced"
+            android:layout_width="0dp"
+            android:layout_height="80dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:src="@drawable/ic_switch"
+            android:background="@drawable/btn_white_rounded"
+            android:scaleType="centerInside"
+            android:padding="16dp"
+            android:contentDescription="切换计算器模式"
+            android:onClick="onButtonClick" />
+
         <Button
             android:id="@+id/btn0"
             android:layout_width="0dp"
             android:layout_height="80dp"
-            android:layout_columnSpan="2"
             android:layout_columnWeight="1"
             android:layout_margin="4dp"
             android:text="0"
@@ -282,8 +294,8 @@
             android:layout_margin="4dp"
             android:text="="
             android:textSize="24sp"
-            android:textColor="@color/text_brown"
-            android:background="@drawable/btn_white_rounded"
+            android:textColor="@color/white"
+            android:background="@drawable/btn_brown_rounded"
             android:onClick="onButtonClick" />
     </GridLayout>
 
@@ -663,16 +675,17 @@
             android:onClick="onButtonClick" />
 
         <!-- 第七行: 切换按钮, e, 0, ., = -->
-        <Button
+        <ImageButton
             android:id="@+id/btnToggleModeAdv"
             android:layout_width="0dp"
             android:layout_height="60dp"
             android:layout_columnWeight="1"
             android:layout_margin="4dp"
-            android:text="简单"
-            android:textSize="16sp"
-            android:textColor="@color/text_brown"
+            android:src="@drawable/ic_switch"
             android:background="@drawable/btn_white_rounded"
+            android:scaleType="centerInside"
+            android:padding="12dp"
+            android:contentDescription="切换计算器模式"
             android:onClick="onToggleMode" />
 
         <Button

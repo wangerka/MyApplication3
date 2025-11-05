@@ -25,13 +25,17 @@ public class ExpressionEvaluator {
         }
         
         expression = expression.trim();
-        expression = normalizeExpression(expression);
+        String normalized = normalizeExpression(expression);
+        
+        // 调试输出
+        android.util.Log.d("ExpressionEvaluator", "Original: " + expression);
+        android.util.Log.d("ExpressionEvaluator", "Normalized: " + normalized);
         
         // 验证表达式
-        validateExpression(expression);
+        validateExpression(normalized);
         
         // 解析并计算
-        double result = evaluateExpression(expression);
+        double result = evaluateExpression(normalized);
         
         // 格式化结果
         return formatResult(result);
@@ -41,13 +45,59 @@ public class ExpressionEvaluator {
      * 标准化表达式
      */
     private static String normalizeExpression(String expr) {
-        // 替换百分号为除以100
-        expr = expr.replace("%", "/100");
+        // 替换百分号：将 数字% 替换为 (数字/100)
+        StringBuilder result = new StringBuilder();
+        int i = 0;
+        while (i < expr.length()) {
+            char c = expr.charAt(i);
+            
+            // 检查是否是数字的开始
+            if (Character.isDigit(c) || c == '.') {
+                int start = i;
+                // 读取完整的数字
+                while (i < expr.length() && (Character.isDigit(expr.charAt(i)) || expr.charAt(i) == '.')) {
+                    i++;
+                }
+                String number = expr.substring(start, i);
+                
+                // 检查数字后面是否跟着%
+                if (i < expr.length() && expr.charAt(i) == '%') {
+                    result.append("(").append(number).append("/100)");
+                    i++; // 跳过%
+                } else {
+                    result.append(number);
+                }
+            } else {
+                result.append(c);
+                i++;
+            }
+        }
+        
+        expr = result.toString();
+        
         // 替换π
         expr = expr.replace("π", String.valueOf(Math.PI));
-        // 替换e
-        expr = expr.replace("e", String.valueOf(Math.E));
-        return expr;
+        
+        // 替换e（仅在e为单独字符或后跟非字母时）
+        StringBuilder finalResult = new StringBuilder();
+        for (int j = 0; j < expr.length(); j++) {
+            char ch = expr.charAt(j);
+            if (ch == 'e') {
+                // 检查e前后是否为字母，如果不是，则替换为E常数
+                boolean prevIsLetter = j > 0 && Character.isLetter(expr.charAt(j-1));
+                boolean nextIsLetter = j < expr.length() - 1 && Character.isLetter(expr.charAt(j+1));
+                
+                if (!prevIsLetter && !nextIsLetter) {
+                    finalResult.append(Math.E);
+                } else {
+                    finalResult.append(ch);
+                }
+            } else {
+                finalResult.append(ch);
+            }
+        }
+        
+        return finalResult.toString();
     }
     
     /**

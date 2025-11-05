@@ -207,8 +207,8 @@
             android:layout_margin="4dp"
             android:text="C"
             android:textSize="24sp"
-            android:textColor="#FFFFFF"
-            android:background="#FF9500"
+            android:textColor="@color/text_brown"
+            android:background="@drawable/btn_operator"
             android:onClick="onButtonClick" />
 
         <Button
@@ -219,8 +219,8 @@
             android:layout_margin="4dp"
             android:text="DEL"
             android:textSize="20sp"
-            android:textColor="#FFFFFF"
-            android:background="#505050"
+            android:textColor="@color/text_brown"
+            android:background="@drawable/btn_function"
             android:onClick="onButtonClick" />
 
         <Button
@@ -231,8 +231,8 @@
             android:layout_margin="4dp"
             android:text="%"
             android:textSize="24sp"
-            android:textColor="#FFFFFF"
-            android:background="#505050"
+            android:textColor="@color/text_brown"
+            android:background="@drawable/btn_function"
             android:onClick="onButtonClick" />
 
         <Button
@@ -243,8 +243,8 @@
             android:layout_margin="4dp"
             android:text="÷"
             android:textSize="24sp"
-            android:textColor="#FFFFFF"
-            android:background="#FF9500"
+            android:textColor="@color/text_brown"
+            android:background="@drawable/btn_operator"
             android:onClick="onButtonClick" />
 
         <!-- 第二行: 7, 8, 9, × -->
@@ -256,8 +256,8 @@
             android:layout_margin="4dp"
             android:text="7"
             android:textSize="24sp"
-            android:textColor="#FFFFFF"
-            android:background="#3A3A3A"
+            android:textColor="@color/text_dark"
+            android:background="@drawable/btn_number"
             android:onClick="onButtonClick" />
 
         <Button
@@ -268,8 +268,8 @@
             android:layout_margin="4dp"
             android:text="8"
             android:textSize="24sp"
-            android:textColor="#FFFFFF"
-            android:background="#3A3A3A"
+            android:textColor="@color/text_dark"
+            android:background="@drawable/btn_number"
             android:onClick="onButtonClick" />
 
         <Button
@@ -280,8 +280,8 @@
             android:layout_margin="4dp"
             android:text="9"
             android:textSize="24sp"
-            android:textColor="#FFFFFF"
-            android:background="#3A3A3A"
+            android:textColor="@color/text_dark"
+            android:background="@drawable/btn_number"
             android:onClick="onButtonClick" />
 
         <Button
@@ -292,8 +292,8 @@
             android:layout_margin="4dp"
             android:text="×"
             android:textSize="24sp"
-            android:textColor="#FFFFFF"
-            android:background="#FF9500"
+            android:textColor="@color/text_brown"
+            android:background="@drawable/btn_operator"
             android:onClick="onButtonClick" />
 
         <!-- 第三行: 4, 5, 6, - -->
@@ -305,8 +305,8 @@
             android:layout_margin="4dp"
             android:text="4"
             android:textSize="24sp"
-            android:textColor="#FFFFFF"
-            android:background="#3A3A3A"
+            android:textColor="@color/text_dark"
+            android:background="@drawable/btn_number"
             android:onClick="onButtonClick" />
 
         <Button
@@ -317,8 +317,8 @@
             android:layout_margin="4dp"
             android:text="5"
             android:textSize="24sp"
-            android:textColor="#FFFFFF"
-            android:background="#3A3A3A"
+            android:textColor="@color/text_dark"
+            android:background="@drawable/btn_number"
             android:onClick="onButtonClick" />
 
         <Button
@@ -329,8 +329,8 @@
             android:layout_margin="4dp"
             android:text="6"
             android:textSize="24sp"
-            android:textColor="#FFFFFF"
-            android:background="#3A3A3A"
+            android:textColor="@color/text_dark"
+            android:background="@drawable/btn_number"
             android:onClick="onButtonClick" />
 
         <Button
@@ -341,8 +341,8 @@
             android:layout_margin="4dp"
             android:text="-"
             android:textSize="24sp"
-            android:textColor="#FFFFFF"
-            android:background="#FF9500"
+            android:textColor="@color/text_brown"
+            android:background="@drawable/btn_operator"
             android:onClick="onButtonClick" />
 
         <!-- 第四行: 1, 2, 3, + -->
@@ -354,8 +354,8 @@
             android:layout_margin="4dp"
             android:text="1"
             android:textSize="24sp"
-            android:textColor="#FFFFFF"
-            android:background="#3A3A3A"
+            android:textColor="@color/text_dark"
+            android:background="@drawable/btn_number"
             android:onClick="onButtonClick" />
 
         <Button
@@ -366,8 +366,8 @@
             android:layout_margin="4dp"
             android:text="2"
             android:textSize="24sp"
-            android:textColor="#FFFFFF"
-            android:background="#3A3A3A"
+            android:textColor="@color/text_dark"
+            android:background="@drawable/btn_number"
             android:onClick="onButtonClick" />
 
         <Button
@@ -378,8 +378,8 @@
             android:layout_margin="4dp"
             android:text="3"
             android:textSize="24sp"
-            android:textColor="#FFFFFF"
-            android:background="#3A3A3A"
+            android:textColor="@color/text_dark"
+            android:background="@drawable/btn_number"
             android:onClick="onButtonClick" />
 
         <Button
@@ -390,8 +390,8 @@
             android:layout_margin="4dp"
             android:text="+"
             android:textSize="24sp"
-            android:textColor="#FFFFFF"
-            android:background="#FF9500"
+            android:textColor="@color/text_brown"
+            android:background="@drawable/btn_operator"
             android:onClick="onButtonClick" />
 
         <!-- 第五行: +/-, 0, ., = -->
@@ -403,8 +403,8 @@
             android:layout_margin="4dp"
             android:text="+/-"
             android:textSize="20sp"
-            android:textColor="#FFFFFF"
-            android:background="#505050"
+            android:textColor="@color/text_brown"
+            android:background="@drawable/btn_function"
             android:onClick="onButtonClick" />
 
         <Button
@@ -415,8 +415,8 @@
             android:layout_margin="4dp"
             android:text="0"
             android:textSize="24sp"
-            android:textColor="#FFFFFF"
-            android:background="#3A3A3A"
+            android:textColor="@color/text_dark"
+            android:background="@drawable/btn_number"
             android:onClick="onButtonClick" />
 
         <Button
@@ -427,8 +427,8 @@
             android:layout_margin="4dp"
             android:text="."
             android:textSize="24sp"
-            android:textColor="#FFFFFF"
-            android:background="#3A3A3A"
+            android:textColor="@color/text_dark"
+            android:background="@drawable/btn_number"
             android:onClick="onButtonClick" />
 
         <Button
@@ -439,8 +439,8 @@
             android:layout_margin="4dp"
             android:text="="
             android:textSize="24sp"
-            android:textColor="#FFFFFF"
-            android:background="#FF9500"
+            android:textColor="@color/text_brown"
+            android:background="@drawable/btn_operator"
             android:onClick="onButtonClick" />
     </GridLayout>
 </LinearLayout>

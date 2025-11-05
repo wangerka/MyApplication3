@@ -32,6 +32,25 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        
+        // 设置沉浸式状态栏和导航栏
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.LOLLIPOP) {
+            getWindow().setStatusBarColor(0xFFF5F5F5); // 与背景色一致
+            getWindow().setNavigationBarColor(0xFFF5F5F5); // 底部导航栏颜色
+            
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+                // Android 8.0 及以上支持浅色导航栏
+                getWindow().getDecorView().setSystemUiVisibility(
+                    View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | 
+                    View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR // 深色导航栏图标
+                );
+            } else {
+                getWindow().getDecorView().setSystemUiVisibility(
+                    View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+                );
+            }
+        }
+        
         setContentView(R.layout.activity_main);
 
         tvExpression = findViewById(R.id.tvExpression);
@@ -89,10 +108,20 @@ public class MainActivity extends AppCompatActivity {
      * 按钮点击事件处理
      */
     public void onButtonClick(View view) {
-        Button button = (Button) view;
-        String buttonText = button.getText().toString();
-
         int viewId = view.getId();
+        
+        // 先处理切换按钮（ImageButton）
+        if (viewId == R.id.btnAdvanced || viewId == R.id.btnToggleModeAdv) {
+            onToggleMode(view);
+            return;
+        }
+        
+        // 其他按钮都是Button类型
+        String buttonText = "";
+        if (view instanceof Button) {
+            buttonText = ((Button) view).getText().toString();
+        }
+
         if (viewId == R.id.btnClear || viewId == R.id.btnClearAdv) {
             handleClear();
         } else if (viewId == R.id.btnDelete || viewId == R.id.btnDeleteAdv) {

@@ -6,8 +6,8 @@
     <!-- 新增配色方案 -->
     <color name="page_background">#F5F5F5</color>
     <color name="button_white">#FFFFFF</color>
-    <color name="button_brown">#8B4513</color>
-    <color name="text_brown">#8B4513</color>
+    <color name="button_brown">#D2691E</color>
+    <color name="text_brown">#D2691E</color>
     <color name="text_dark">#333333</color>
     <color name="text_gray">#999999</color>
     <color name="display_background">#FFFFFF</color>
