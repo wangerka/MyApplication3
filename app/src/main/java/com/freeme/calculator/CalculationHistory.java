@@ -1,4 +1,4 @@
-package com.example.myapplication;
+package com.freeme.calculator;
 
 /**
  * 历史记录数据模型

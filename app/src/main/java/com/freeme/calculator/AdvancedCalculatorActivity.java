@@ -1,9 +1,9 @@
-package com.example.myapplication;
+package com.freeme.calculator;
 
 import android.app.Dialog;
 import android.os.Bundle;
+import android.view.MenuItem;
 import android.view.View;
-import android.view.ViewGroup;
 import android.view.Window;
 import android.widget.AdapterView;
 import android.widget.Button;
@@ -13,9 +13,9 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 /**
- * 计算器主活动
+ * 高级计算器活动
  */
-public class MainActivity extends AppCompatActivity {
+public class AdvancedCalculatorActivity extends AppCompatActivity {
 
     private TextView tvExpression;
     private TextView tvResult;
@@ -23,40 +23,20 @@ public class MainActivity extends AppCompatActivity {
     private String lastResult;
     private boolean isNewCalculation;
     private HistoryManager historyManager;
-    
-    // 模式切换相关
-    private boolean isAdvancedMode = false;
-    private ViewGroup simpleCalculatorLayout;
-    private ViewGroup advancedCalculatorLayout;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        
-        // 设置沉浸式状态栏和导航栏
-        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.LOLLIPOP) {
-            getWindow().setStatusBarColor(0xFFF5F5F5); // 与背景色一致
-            getWindow().setNavigationBarColor(0xFFF5F5F5); // 底部导航栏颜色
-            
-            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
-                // Android 8.0 及以上支持浅色导航栏
-                getWindow().getDecorView().setSystemUiVisibility(
-                    View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | 
-                    View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR // 深色导航栏图标
-                );
-            } else {
-                getWindow().getDecorView().setSystemUiVisibility(
-                    View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
-                );
-            }
+        setContentView(R.layout.activity_advanced_calculator);
+
+        // 启用返回按钮
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+            getSupportActionBar().setTitle("高级计算器");
         }
-        
-        setContentView(R.layout.activity_main);
 
         tvExpression = findViewById(R.id.tvExpression);
         tvResult = findViewById(R.id.tvResult);
-        simpleCalculatorLayout = findViewById(R.id.simpleCalculatorLayout);
-        advancedCalculatorLayout = findViewById(R.id.advancedCalculatorLayout);
         
         currentExpression = new StringBuilder();
         lastResult = "";
@@ -68,9 +48,7 @@ public class MainActivity extends AppCompatActivity {
             currentExpression = new StringBuilder(savedInstanceState.getString("expression", ""));
             lastResult = savedInstanceState.getString("lastResult", "");
             isNewCalculation = savedInstanceState.getBoolean("isNewCalculation", true);
-            isAdvancedMode = savedInstanceState.getBoolean("isAdvancedMode", false);
             updateDisplay();
-            updateLayoutVisibility();
         }
     }
 
@@ -80,62 +58,39 @@ public class MainActivity extends AppCompatActivity {
         outState.putString("expression", currentExpression.toString());
         outState.putString("lastResult", lastResult);
         outState.putBoolean("isNewCalculation", isNewCalculation);
-        outState.putBoolean("isAdvancedMode", isAdvancedMode);
     }
-    
-    /**
-     * 模式切换
-     */
-    public void onToggleMode(View view) {
-        isAdvancedMode = !isAdvancedMode;
-        updateLayoutVisibility();
-    }
-    
-    /**
-     * 更新布局可见性
-     */
-    private void updateLayoutVisibility() {
-        if (isAdvancedMode) {
-            simpleCalculatorLayout.setVisibility(View.GONE);
-            advancedCalculatorLayout.setVisibility(View.VISIBLE);
-        } else {
-            simpleCalculatorLayout.setVisibility(View.VISIBLE);
-            advancedCalculatorLayout.setVisibility(View.GONE);
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == android.R.id.home) {
+            finish();
+            return true;
         }
+        return super.onOptionsItemSelected(item);
     }
 
     /**
      * 按钮点击事件处理
      */
     public void onButtonClick(View view) {
-        int viewId = view.getId();
-        
-        // 先处理切换按钮（ImageButton）
-        if (viewId == R.id.btnAdvanced || viewId == R.id.btnToggleModeAdv) {
-            onToggleMode(view);
-            return;
-        }
-        
-        // 其他按钮都是Button类型
-        String buttonText = "";
-        if (view instanceof Button) {
-            buttonText = ((Button) view).getText().toString();
-        }
+        Button button = (Button) view;
+        String buttonText = button.getText().toString();
 
-        if (viewId == R.id.btnClear || viewId == R.id.btnClearAdv) {
+        int viewId = view.getId();
+        if (viewId == R.id.btnClear) {
             handleClear();
-        } else if (viewId == R.id.btnDelete || viewId == R.id.btnDeleteAdv) {
+        } else if (viewId == R.id.btnDelete) {
             handleDelete();
-        } else if (viewId == R.id.btnPercent || viewId == R.id.btnPercentAdv) {
+        } else if (viewId == R.id.btnToggleSign) {
+            handleToggleSign();
+        } else if (viewId == R.id.btnPercent) {
             handlePercent();
-        } else if (viewId == R.id.btnEquals || viewId == R.id.btnEqualsAdv) {
+        } else if (viewId == R.id.btnEquals) {
             handleEquals();
-        } else if (viewId == R.id.btnDivide || viewId == R.id.btnDivideAdv ||
-                   viewId == R.id.btnMultiply || viewId == R.id.btnMultiplyAdv || 
-                   viewId == R.id.btnMinus || viewId == R.id.btnMinusAdv ||
-                   viewId == R.id.btnPlus || viewId == R.id.btnPlusAdv) {
+        } else if (viewId == R.id.btnDivide || viewId == R.id.btnMultiply || 
+                   viewId == R.id.btnMinus || viewId == R.id.btnPlus) {
             handleOperator(buttonText);
-        } else if (viewId == R.id.btnDot || viewId == R.id.btnDotAdv) {
+        } else if (viewId == R.id.btnDot) {
             handleDot();
         } else {
             handleNumber(buttonText);
@@ -167,15 +122,6 @@ public class MainActivity extends AppCompatActivity {
             handleBracket("(");
         } else if (viewId == R.id.btnRightBracket) {
             handleBracket(")");
-        } else if (viewId == R.id.btnPow) {
-            handleFunction("^");
-        } else if (viewId == R.id.btnFactorial) {
-            handleFunction("!");
-        } else if (viewId == R.id.btnReciprocal) {
-            handleReciprocal();
-        } else if (viewId == R.id.btn2nd || viewId == R.id.btnDeg) {
-            // 预留功能
-            Toast.makeText(this, "该功能暂未实现", Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -242,6 +188,28 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    private void handleToggleSign() {
+        String expr = currentExpression.toString();
+        if (expr.isEmpty() && !lastResult.isEmpty()) {
+            try {
+                double value = Double.parseDouble(lastResult);
+                currentExpression = new StringBuilder(String.valueOf(-value));
+                isNewCalculation = false;
+                updateDisplay();
+            } catch (Exception e) {
+                // 忽略错误
+            }
+        } else if (!expr.isEmpty()) {
+            try {
+                double value = Double.parseDouble(expr);
+                currentExpression = new StringBuilder(String.valueOf(-value));
+                updateDisplay();
+            } catch (Exception e) {
+                Toast.makeText(this, "请先输入数字", Toast.LENGTH_SHORT).show();
+            }
+        }
+    }
+
     private void handlePercent() {
         currentExpression.append("%");
         updateDisplay();
@@ -273,14 +241,6 @@ public class MainActivity extends AppCompatActivity {
         currentExpression.append(bracket);
         updateDisplay();
     }
-    
-    private void handleReciprocal() {
-        if (currentExpression.length() > 0) {
-            String expr = currentExpression.toString();
-            currentExpression = new StringBuilder("1/(" + expr + ")");
-            updateDisplay();
-        }
-    }
 
     private void handleEquals() {
         if (currentExpression.length() == 0) {
@@ -297,9 +257,8 @@ public class MainActivity extends AppCompatActivity {
             lastResult = result;
             isNewCalculation = true;
             
-            // 保存到历史记录
-            String type = isAdvancedMode ? "advanced" : "simple";
-            historyManager.addHistory(expression, result, type);
+            // 保存到历史记录（高级计算器类型）
+            historyManager.addHistory(expression, result, "advanced");
         } catch (Exception e) {
             tvResult.setText("错误");
             Toast.makeText(this, e.getMessage(), Toast.LENGTH_SHORT).show();
@@ -346,8 +305,7 @@ public class MainActivity extends AppCompatActivity {
         Button btnClearHistory = dialog.findViewById(R.id.btnClearHistory);
         Button btnCloseHistory = dialog.findViewById(R.id.btnCloseHistory);
         
-        String type = isAdvancedMode ? "advanced" : "simple";
-        final HistoryAdapter adapter = new HistoryAdapter(this, historyManager.getHistory(type));
+        final HistoryAdapter adapter = new HistoryAdapter(this, historyManager.getHistory("advanced"));
         listViewHistory.setAdapter(adapter);
         
         // 显示/隐藏空状态
@@ -368,7 +326,7 @@ public class MainActivity extends AppCompatActivity {
                 isNewCalculation = false;
                 updateDisplay();
                 dialog.dismiss();
-                Toast.makeText(MainActivity.this, "已复用结果", Toast.LENGTH_SHORT).show();
+                Toast.makeText(AdvancedCalculatorActivity.this, "已复用结果", Toast.LENGTH_SHORT).show();
             }
         });
         
@@ -376,11 +334,11 @@ public class MainActivity extends AppCompatActivity {
         btnClearHistory.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                historyManager.clearHistory(type);
-                adapter.updateData(historyManager.getHistory(type));
+                historyManager.clearHistory("advanced");
+                adapter.updateData(historyManager.getHistory("advanced"));
                 listViewHistory.setVisibility(View.GONE);
                 tvEmptyHistory.setVisibility(View.VISIBLE);
-                Toast.makeText(MainActivity.this, "已清空历史记录", Toast.LENGTH_SHORT).show();
+                Toast.makeText(AdvancedCalculatorActivity.this, "已清空历史记录", Toast.LENGTH_SHORT).show();
             }
         });
         
