@@ -32,22 +32,22 @@ public class AdvancedCalculatorActivity extends AppCompatActivity {
         // 启用返回按钮
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-            getSupportActionBar().setTitle("高级计算器");
+            getSupportActionBar().setTitle(R.string.title_advanced_calculator);
         }
 
         tvExpression = findViewById(R.id.tvExpression);
         tvResult = findViewById(R.id.tvResult);
         
         currentExpression = new StringBuilder();
-        lastResult = "";
+        lastResult = getString(R.string.empty_string);
         isNewCalculation = true;
         historyManager = new HistoryManager(this);
         
         // 恢复状态
         if (savedInstanceState != null) {
-            currentExpression = new StringBuilder(savedInstanceState.getString("expression", ""));
-            lastResult = savedInstanceState.getString("lastResult", "");
-            isNewCalculation = savedInstanceState.getBoolean("isNewCalculation", true);
+            currentExpression = new StringBuilder(savedInstanceState.getString(getString(R.string.key_expression), getString(R.string.empty_string)));
+            lastResult = savedInstanceState.getString(getString(R.string.key_last_result), getString(R.string.empty_string));
+            isNewCalculation = savedInstanceState.getBoolean(getString(R.string.key_is_new_calculation), true);
             updateDisplay();
         }
     }
@@ -55,9 +55,9 @@ public class AdvancedCalculatorActivity extends AppCompatActivity {
     @Override
     protected void onSaveInstanceState(Bundle outState) {
         super.onSaveInstanceState(outState);
-        outState.putString("expression", currentExpression.toString());
-        outState.putString("lastResult", lastResult);
-        outState.putBoolean("isNewCalculation", isNewCalculation);
+        outState.putString(getString(R.string.key_expression), currentExpression.toString());
+        outState.putString(getString(R.string.key_last_result), lastResult);
+        outState.putBoolean(getString(R.string.key_is_new_calculation), isNewCalculation);
     }
 
     @Override
@@ -103,25 +103,25 @@ public class AdvancedCalculatorActivity extends AppCompatActivity {
     public void onScientificButtonClick(View view) {
         int viewId = view.getId();
         if (viewId == R.id.btnSin) {
-            handleFunction("sin(");
+            handleFunction(getString(R.string.func_sin));
         } else if (viewId == R.id.btnCos) {
-            handleFunction("cos(");
+            handleFunction(getString(R.string.func_cos));
         } else if (viewId == R.id.btnTan) {
-            handleFunction("tan(");
+            handleFunction(getString(R.string.func_tan));
         } else if (viewId == R.id.btnLn) {
-            handleFunction("ln(");
+            handleFunction(getString(R.string.func_ln));
         } else if (viewId == R.id.btnLog) {
-            handleFunction("log(");
+            handleFunction(getString(R.string.func_log));
         } else if (viewId == R.id.btnSqrt) {
-            handleFunction("sqrt(");
+            handleFunction(getString(R.string.func_sqrt));
         } else if (viewId == R.id.btnPi) {
-            handleConstant("π");
+            handleConstant(getString(R.string.pi_symbol));
         } else if (viewId == R.id.btnE) {
-            handleConstant("e");
+            handleConstant(getString(R.string.e_symbol));
         } else if (viewId == R.id.btnLeftBracket) {
-            handleBracket("(");
+            handleBracket(getString(R.string.left_bracket));
         } else if (viewId == R.id.btnRightBracket) {
-            handleBracket(")");
+            handleBracket(getString(R.string.right_bracket));
         }
     }
 
@@ -153,7 +153,7 @@ public class AdvancedCalculatorActivity extends AppCompatActivity {
 
     private void handleDot() {
         if (isNewCalculation) {
-            currentExpression = new StringBuilder("0.");
+            currentExpression = new StringBuilder(getString(R.string.zero_dot));
             isNewCalculation = false;
         } else {
             String expr = currentExpression.toString();
@@ -163,11 +163,11 @@ public class AdvancedCalculatorActivity extends AppCompatActivity {
             );
             String currentNumber = expr.substring(lastOperatorIndex + 1);
             
-            if (!currentNumber.contains(".")) {
+            if (!currentNumber.contains(getString(R.string.decimal_dot))) {
                 if (currentNumber.isEmpty()) {
-                    currentExpression.append("0.");
+                    currentExpression.append(getString(R.string.zero_dot));
                 } else {
-                    currentExpression.append(".");
+                    currentExpression.append(getString(R.string.decimal_dot));
                 }
             }
         }
@@ -176,7 +176,7 @@ public class AdvancedCalculatorActivity extends AppCompatActivity {
 
     private void handleClear() {
         currentExpression = new StringBuilder();
-        lastResult = "";
+        lastResult = getString(R.string.empty_string);
         isNewCalculation = true;
         updateDisplay();
     }
@@ -205,13 +205,13 @@ public class AdvancedCalculatorActivity extends AppCompatActivity {
                 currentExpression = new StringBuilder(String.valueOf(-value));
                 updateDisplay();
             } catch (Exception e) {
-                Toast.makeText(this, "请先输入数字", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, R.string.toast_enter_number_first, Toast.LENGTH_SHORT).show();
             }
         }
     }
 
     private void handlePercent() {
-        currentExpression.append("%");
+        currentExpression.append(getString(R.string.percent_symbol));
         updateDisplay();
     }
 
@@ -234,7 +234,7 @@ public class AdvancedCalculatorActivity extends AppCompatActivity {
     }
 
     private void handleBracket(String bracket) {
-        if (isNewCalculation && bracket.equals("(")) {
+        if (isNewCalculation && bracket.equals(getString(R.string.left_bracket))) {
             currentExpression = new StringBuilder();
             isNewCalculation = false;
         }
@@ -249,7 +249,7 @@ public class AdvancedCalculatorActivity extends AppCompatActivity {
 
         try {
             String expression = currentExpression.toString();
-            String result = ExpressionEvaluator.evaluate(expression);
+            String result = ExpressionEvaluator.evaluate(expression, this);
             
             tvExpression.setText(expression);
             tvResult.setText(result);
@@ -258,9 +258,9 @@ public class AdvancedCalculatorActivity extends AppCompatActivity {
             isNewCalculation = true;
             
             // 保存到历史记录（高级计算器类型）
-            historyManager.addHistory(expression, result, "advanced");
+            historyManager.addHistory(expression, result, getString(R.string.calculator_type_advanced));
         } catch (Exception e) {
-            tvResult.setText("错误");
+            tvResult.setText(R.string.error_text);
             Toast.makeText(this, e.getMessage(), Toast.LENGTH_SHORT).show();
         }
     }
@@ -268,16 +268,16 @@ public class AdvancedCalculatorActivity extends AppCompatActivity {
     private void updateDisplay() {
         String expr = currentExpression.toString();
         if (expr.isEmpty()) {
-            tvExpression.setText("");
-            tvResult.setText("0");
+            tvExpression.setText(R.string.empty_string);
+            tvResult.setText(R.string.default_display);
         } else {
             tvExpression.setText(expr);
             try {
-                String preview = ExpressionEvaluator.evaluate(expr);
+                String preview = ExpressionEvaluator.evaluate(expr, this);
                 tvResult.setText(preview);
             } catch (Exception e) {
                 if (lastResult.isEmpty()) {
-                    tvResult.setText("0");
+                    tvResult.setText(R.string.default_display);
                 } else {
                     tvResult.setText(lastResult);
                 }
@@ -305,7 +305,7 @@ public class AdvancedCalculatorActivity extends AppCompatActivity {
         Button btnClearHistory = dialog.findViewById(R.id.btnClearHistory);
         Button btnCloseHistory = dialog.findViewById(R.id.btnCloseHistory);
         
-        final HistoryAdapter adapter = new HistoryAdapter(this, historyManager.getHistory("advanced"));
+        final HistoryAdapter adapter = new HistoryAdapter(this, historyManager.getHistory(getString(R.string.calculator_type_advanced)));
         listViewHistory.setAdapter(adapter);
         
         // 显示/隐藏空状态
@@ -326,7 +326,7 @@ public class AdvancedCalculatorActivity extends AppCompatActivity {
                 isNewCalculation = false;
                 updateDisplay();
                 dialog.dismiss();
-                Toast.makeText(AdvancedCalculatorActivity.this, "已复用结果", Toast.LENGTH_SHORT).show();
+                Toast.makeText(AdvancedCalculatorActivity.this, R.string.toast_result_reused, Toast.LENGTH_SHORT).show();
             }
         });
         
@@ -334,11 +334,11 @@ public class AdvancedCalculatorActivity extends AppCompatActivity {
         btnClearHistory.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                historyManager.clearHistory("advanced");
-                adapter.updateData(historyManager.getHistory("advanced"));
+                historyManager.clearHistory(getString(R.string.calculator_type_advanced));
+                adapter.updateData(historyManager.getHistory(getString(R.string.calculator_type_advanced)));
                 listViewHistory.setVisibility(View.GONE);
                 tvEmptyHistory.setVisibility(View.VISIBLE);
-                Toast.makeText(AdvancedCalculatorActivity.this, "已清空历史记录", Toast.LENGTH_SHORT).show();
+                Toast.makeText(AdvancedCalculatorActivity.this, R.string.toast_history_cleared, Toast.LENGTH_SHORT).show();
             }
         });
         
@@ -353,8 +353,10 @@ public class AdvancedCalculatorActivity extends AppCompatActivity {
         dialog.show();
         Window window = dialog.getWindow();
         if (window != null) {
-            window.setLayout((int)(getResources().getDisplayMetrics().widthPixels * 0.9), 
-                           (int)(getResources().getDisplayMetrics().heightPixels * 0.7));
+            float widthRatio = Float.parseFloat(getString(R.string.dialog_width_ratio));
+            float heightRatio = Float.parseFloat(getString(R.string.dialog_height_ratio));
+            window.setLayout((int)(getResources().getDisplayMetrics().widthPixels * widthRatio), 
+                           (int)(getResources().getDisplayMetrics().heightPixels * heightRatio));
         }
     }
 

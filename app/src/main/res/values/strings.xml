@@ -1,3 +1,68 @@
 <resources>
-    <string name="app_name">My Application</string>
+    <string name="app_name">计算器</string>
+    
+    <!-- 常量 -->
+    <string name="default_display">0</string>
+    <string name="empty_string"></string>
+    <string name="decimal_dot">.</string>
+    <string name="zero_dot">0.</string>
+    <string name="percent_symbol">%</string>
+    <string name="pi_symbol">π</string>
+    <string name="e_symbol">e</string>
+    <string name="left_bracket">(</string>
+    <string name="right_bracket">)</string>
+    <string name="reciprocal_format">1/(%1$s)</string>
+    
+    <!-- 函数名 -->
+    <string name="func_sin">sin(</string>
+    <string name="func_cos">cos(</string>
+    <string name="func_tan">tan(</string>
+    <string name="func_ln">ln(</string>
+    <string name="func_log">log(</string>
+    <string name="func_sqrt">sqrt(</string>
+    <string name="func_pow">^</string>
+    <string name="func_factorial">!</string>
+    
+    <!-- 计算器类型 -->
+    <string name="calculator_type_simple">simple</string>
+    <string name="calculator_type_advanced">advanced</string>
+    
+    <!-- 界面文本 -->
+    <string name="title_advanced_calculator">高级计算器</string>
+    <string name="error_text">错误</string>
+    <string name="equals_prefix">= </string>
+    
+    <!-- Toast 提示消息 -->
+    <string name="toast_feature_not_implemented">该功能暂未实现</string>
+    <string name="toast_result_reused">已复用结果</string>
+    <string name="toast_history_cleared">已清空历史记录</string>
+    <string name="toast_enter_number_first">请先输入数字</string>
+    
+    <!-- 对话框相关 -->
+    <string name="dialog_width_ratio">0.9</string>
+    <string name="dialog_height_ratio">0.7</string>
+    
+    <!-- Bundle keys -->
+    <string name="key_expression">expression</string>
+    <string name="key_last_result">lastResult</string>
+    <string name="key_is_new_calculation">isNewCalculation</string>
+    <string name="key_is_advanced_mode">isAdvancedMode</string>
+    
+    <!-- ExpressionEvaluator 错误消息 -->
+    <string name="error_brackets_mismatch">括号不匹配</string>
+    <string name="error_expression_format">表达式格式错误</string>
+    <string name="error_expression_invalid">表达式错误</string>
+    <string name="error_math">数学错误</string>
+    <string name="error_unknown_function">未知函数: %1$s</string>
+    <string name="error_unknown_operator">未知运算符: %1$s</string>
+    <string name="error_divide_by_zero">不能除以零</string>
+    <string name="error_factorial_negative">阶乘不支持负数</string>
+    <string name="error_factorial_too_large">数值过大</string>
+    
+    <!-- ExpressionEvaluator 常量 -->
+    <string name="operators">+-×÷</string>
+    <string name="functions">sin,cos,tan,ln,log,sqrt,asin,acos,atan</string>
+    <string name="percent_replace">/100</string>
+    <string name="scientific_format">%.6E</string>
+    <string name="decimal_format">%.10f</string>
 </resources>
